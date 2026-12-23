@@ -55,8 +55,6 @@ let S=[],P=[],T=[],M={},LOG=[];
 try{LOG=JSON.parse(localStorage.getItem('nba_log')||'[]')}catch{}
 const save=()=>{try{localStorage.setItem('nba_log',JSON.stringify(LOG))}catch{}};
 const iso=d=>d.toLocaleDateString('sv');
-const COLS={players:[['PLAYER_NAME','Jugador'],['TEAM','Eq.'],['GP','PJ'],['MIN','MIN'],['PTS','PTS'],['REB','REB'],['AST','AST'],['OFF_RATING','ORtg'],['DEF_RATING','DRtg'],['NET_RATING','Net'],['TS_PCT','TS%'],['USG_PCT','USG%'],['PIE','PIE']],
-teams:[['TEAM_NAME','Equipo'],['W','V'],['L','D'],['OFF_RATING','ORtg'],['DEF_RATING','DRtg'],['NET_RATING','Net'],['PACE','Ritmo'],['TS_PCT','TS%'],['EFG_PCT','eFG%'],['PIE','PIE']]};
 let sortK='PTS',sortD=-1;
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('on',x===b));['games','log','stats'].forEach(t=>$('#'+t).classList.toggle('hide',t!==b.dataset.t))});
 function games(){
@@ -79,20 +77,22 @@ function logs(){
     e.querySelectorAll('[data-f]').forEach(i=>i.oninput=()=>{x[i.dataset.f]=i.value;save()});
     e.querySelector('[data-del]').onclick=()=>{LOG=LOG.filter(l=>l!==x);save();logs();games()}})
 }
-const fmt=(k,v)=>v==null?'–':/_PCT$|^PIE$/.test(k)?(v*100).toFixed(1):typeof v==='number'&&!Number.isInteger(v)?v.toFixed(1):v;
+const fmt=v=>v==null?'–':typeof v==='number'?(Number.isInteger(v)?v:v.toFixed(1)):v;
 function stats(){
-  const m=$('#mode').value,C=COLS[m],q=$('#q').value.trim().toLowerCase();
-  if(!C.some(c=>c[0]===sortK))sortK=C[4]?C[4][0]:C[0][0];
-  let R=(m==='players'?P:T).filter(r=>!q||(r.PLAYER_NAME||r.TEAM_NAME||'').toLowerCase().includes(q)||(r.TEAM||'').toLowerCase()===q);
-  R=[...R].sort((a,b)=>{const x=a[sortK],y=b[sortK];return(typeof x==='string'?x.localeCompare(y):(x??-1e9)-(y??-1e9))*sortD});
-  $('#tbl').innerHTML=`<thead><tr>${C.map(c=>`<th data-k="${c[0]}" class="${c[0]===sortK?'s':''}">${c[1]}${c[0]===sortK?(sortD<0?' ▾':' ▴'):''}</th>`).join('')}</tr></thead><tbody>${R.slice(0,150).map(r=>`<tr>${C.map(c=>`<td>${esc(fmt(c[0],r[c[0]]))}</td>`).join('')}</tr>`).join('')}</tbody>`;
-  $('#cnt').textContent=R.length?`${Math.min(R.length,150)} de ${R.length}. Promedios por partido, temporada regular ${M.season||''}.`:'Sin resultados o sin datos todavía.';
-  document.querySelectorAll('#tbl th').forEach(h=>h.onclick=()=>{sortD=sortK===h.dataset.k?-sortD:(h.dataset.k==='PLAYER_NAME'||h.dataset.k==='TEAM_NAME'?1:-1);sortK=h.dataset.k;stats()})
+  const m=$('#mode').value,D=(m==='players'?P:T),q=$('#q').value.trim().toLowerCase(),cols=D.cols||[],rows=D.rows||[];
+  if(sortK!=='n'&&!cols.includes(sortK))sortK=cols.includes('PTS')?'PTS':(cols[0]||'n');
+  const val=(r,k)=>k==='n'?r.n:k==='t'?r.t:r.v[k];
+  let R=rows.filter(r=>!q||r.n.toLowerCase().includes(q)||(r.t||'').toLowerCase()===q);
+  R=[...R].sort((a,b)=>{const x=val(a,sortK),y=val(b,sortK);return(typeof x==='string'&&typeof y==='string'?x.localeCompare(y):(typeof x==='number'?x:-1e9)-(typeof y==='number'?y:-1e9))*sortD});
+  const H=[['n',m==='players'?'Jugador':'Equipo'],...(m==='players'?[['t','Eq.']]:[]),...cols.map(c=>[c,c])];
+  $('#tbl').innerHTML=`<thead><tr>${H.map(c=>`<th data-k="${esc(c[0])}" class="${c[0]===sortK?'s':''}">${esc(c[1])}${c[0]===sortK?(sortD<0?' ▾':' ▴'):''}</th>`).join('')}</tr></thead><tbody>${R.slice(0,150).map(r=>`<tr>${H.map(c=>`<td>${esc(fmt(val(r,c[0])))}</td>`).join('')}</tr>`).join('')}</tbody>`;
+  $('#cnt').textContent=R.length?`${Math.min(R.length,150)} de ${R.length}. Promedios por partido, temporada regular ${M.season||''}. Pulsa una columna para ordenar.`:'Sin resultados o sin datos todavía.';
+  document.querySelectorAll('#tbl th').forEach(h=>h.onclick=()=>{sortD=sortK===h.dataset.k?-sortD:(h.dataset.k==='n'?1:-1);sortK=h.dataset.k;stats()})
 }
 $('#day').value=iso(new Date());$('#day').onchange=games;
 const mv=n=>{const d=new Date($('#day').value+'T12:00');d.setDate(d.getDate()+n);$('#day').value=iso(d);games()};
 $('#prev').onclick=()=>mv(-1);$('#next').onclick=()=>mv(1);$('#today').onclick=()=>{$('#day').value=iso(new Date());games()};
-$('#mode').onchange=()=>{sortK=$('#mode').value==='players'?'PTS':'NET_RATING';sortD=-1;stats()};$('#q').oninput=stats;
+$('#mode').onchange=()=>{sortK='PTS';sortD=-1;stats()};$('#q').oninput=stats;
 $('#exp').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(LOG,null,1)],{type:'application/json'}));a.download='mis-partidos-nba.json';a.click()};
 $('#imp').onchange=async e=>{try{const n=JSON.parse(await e.target.files[0].text());n.forEach(x=>{if(x.id&&!LOG.some(l=>l.id===x.id))LOG.push(x)});save();logs();games()}catch{alert('Archivo no válido')}};
 (async()=>{
