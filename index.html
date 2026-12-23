@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mi NBA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f2f3ef;--ink:#14213d;--mut:#667089;--rule:#d5d8d0;--ac:#e4572e;--hl:#e8ebe2}
+@media(prefers-color-scheme:dark){:root{--bg:#0d1526;--ink:#e6e9f2;--mut:#8c96b0;--rule:#243049;--ac:#ff7a50;--hl:#15203a}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+.d{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:700}
+header{max-width:980px;margin:0 auto;padding:22px 20px 0;display:flex;align-items:flex-end;gap:16px;flex-wrap:wrap}
+h1{margin:0;font-size:44px;line-height:1;letter-spacing:-.01em}
+#meta{margin-left:auto;font-size:13px;color:var(--mut);max-width:420px;text-align:right}
+#meta.err{color:var(--ac)}
+nav{max-width:980px;margin:14px auto 0;padding:0 20px;display:flex;gap:22px;border-bottom:2px solid var(--ink)}
+nav button{background:none;border:0;color:var(--mut);font:700 22px "Barlow Condensed","Arial Narrow",sans-serif;padding:6px 0 4px;cursor:pointer;border-bottom:4px solid transparent;margin-bottom:-2px}
+nav button.on{color:var(--ink);border-color:var(--ac)}
+main{max-width:980px;margin:0 auto;padding:12px 20px 60px}
+:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:12px 0}
+input,select,textarea{font:inherit;color:var(--ink);background:transparent;border:1px solid var(--mut);border-radius:4px;padding:7px 10px}
+textarea{width:100%;min-height:72px;margin-top:8px}
+button.b{font:inherit;color:var(--ink);background:transparent;border:1px solid var(--ink);border-radius:4px;padding:7px 12px;cursor:pointer}
+button.b:hover,button.b.on{background:var(--ink);color:var(--bg)}
+.game{display:grid;grid-template-columns:1fr auto;gap:4px 16px;align-items:center;padding:12px 0;border-bottom:1px solid var(--rule)}
+.tm{display:flex;justify-content:space-between;gap:12px;font-size:26px;line-height:1.15}
+.tm small{font:500 15px system-ui;color:var(--mut);margin-left:8px}
+.tm.w{color:var(--ac)}
+.st{font-size:13px;color:var(--mut)}
+.entry{padding:14px 0;border-bottom:1px solid var(--rule)}
+.entry h3{margin:0;font-size:24px;display:flex;gap:12px;flex-wrap:wrap;align-items:baseline}
+.entry .st{font:400 13px system-ui}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{padding:7px 10px;text-align:right;white-space:nowrap;border-bottom:1px solid var(--rule)}
+th:first-child,td:first-child{text-align:left}
+th{font:700 15px "Barlow Condensed","Arial Narrow",sans-serif;color:var(--mut);cursor:pointer;position:sticky;top:0;background:var(--bg);border-bottom:2px solid var(--ink)}
+th.s{color:var(--ac)}
+tr:hover td{background:var(--hl)}
+.empty{color:var(--mut);padding:28px 0}
+.hide{display:none}
+</style></head><body>
+<header><h1 class="d">Mi NBA</h1><div id="meta"></div></header>
+<nav id="nav"><button data-t="games" class="on">Partidos</button><button data-t="log">Mis partidos</button><button data-t="stats">Estadísticas</button></nav>
+<main>
+<section id="games"><div class="bar"><button class="b" id="prev" aria-label="Día anterior">‹</button><input type="date" id="day"><button class="b" id="next" aria-label="Día siguiente">›</button><button class="b" id="today">Hoy</button></div><div id="glist"></div></section>
+<section id="log" class="hide"><div class="bar"><button class="b" id="exp">Exportar copia</button><label class="b" style="cursor:pointer">Importar copia<input type="file" id="imp" accept=".json" class="hide"></label></div><div id="llist"></div></section>
+<section id="stats" class="hide"><div class="bar"><select id="mode"><option value="players">Jugadores</option><option value="teams">Equipos</option></select><input type="search" id="q" placeholder="Buscar jugador o equipo" style="flex:1;min-width:180px"></div><div class="tw"><table id="tbl"></table></div><p class="st" id="cnt"></p></section>
+</main>
+<script>
+const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const get=async f=>{try{const r=await fetch('data/'+f+'.json?'+Date.now());return r.ok?await r.json():null}catch{return null}};
+let S=[],P=[],T=[],M={},LOG=[];
+try{LOG=JSON.parse(localStorage.getItem('nba_log')||'[]')}catch{}
+const save=()=>{try{localStorage.setItem('nba_log',JSON.stringify(LOG))}catch{}};
+const iso=d=>d.toLocaleDateString('sv');
+const COLS={players:[['PLAYER_NAME','Jugador'],['TEAM','Eq.'],['GP','PJ'],['MIN','MIN'],['PTS','PTS'],['REB','REB'],['AST','AST'],['OFF_RATING','ORtg'],['DEF_RATING','DRtg'],['NET_RATING','Net'],['TS_PCT','TS%'],['USG_PCT','USG%'],['PIE','PIE']],
+teams:[['TEAM_NAME','Equipo'],['W','V'],['L','D'],['OFF_RATING','ORtg'],['DEF_RATING','DRtg'],['NET_RATING','Net'],['PACE','Ritmo'],['TS_PCT','TS%'],['EFG_PCT','eFG%'],['PIE','PIE']]};
+let sortK='PTS',sortD=-1;
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('on',x===b));['games','log','stats'].forEach(t=>$('#'+t).classList.toggle('hide',t!==b.dataset.t))});
+function games(){
+  const d=$('#day').value,L=S.filter(g=>g.date===d);
+  $('#glist').innerHTML=L.length?L.map(g=>{
+    const fin=g.st===3,live=g.st===2,seen=LOG.some(x=>x.id===g.id),hw=fin&&g.hp>g.ap,aw=fin&&g.ap>g.hp;
+    const when=fin?'Final':live?'En juego':new Date(g.t).toLocaleTimeString('es-ES',{hour:'2-digit',minute:'2-digit'});
+    return `<div class="game"><div><div class="tm d ${aw?'w':''}"><span>${esc(g.an)}<small>${esc(g.a)}</small></span><span>${fin||live?g.ap:''}</span></div><div class="tm d ${hw?'w':''}"><span>${esc(g.hn)}<small>${esc(g.h)}</small></span><span>${fin||live?g.hp:''}</span></div></div><div style="text-align:right"><div class="st">${when}</div><button class="b ${seen?'on':''}" data-id="${g.id}">${seen?'Visto':'Lo vi'}</button></div></div>`}).join('')
+   :`<p class="empty">${S.length?'No hay partidos este día.':'Aún no hay datos. Ejecuta la acción "Actualizar datos" en GitHub.'}</p>`;
+  document.querySelectorAll('#glist button').forEach(b=>b.onclick=()=>{
+    const g=S.find(x=>x.id===b.dataset.id),i=LOG.findIndex(x=>x.id===g.id);
+    if(i>=0)LOG.splice(i,1);else LOG.push({id:g.id,date:g.date,a:g.an,h:g.hn,ap:g.ap,hp:g.hp,fin:g.st===3,rate:0,note:''});
+    save();games();logs()})
+}
+function logs(){
+  const L=[...LOG].sort((a,b)=>b.date.localeCompare(a.date));
+  $('#llist').innerHTML=L.length?L.map(x=>`<div class="entry" data-id="${x.id}"><h3 class="d">${esc(x.a)} ${x.fin?x.ap:''} – ${x.fin?x.hp:''} ${esc(x.h)}<span class="st">${esc(x.date)}</span></h3><div class="bar" style="margin:6px 0 0"><label class="st">Nota (1–10) <input type="number" min="1" max="10" value="${x.rate||''}" data-f="rate" style="width:64px"></label><button class="b" data-del>Quitar</button></div><textarea data-f="note" placeholder="Tus notas del partido">${esc(x.note)}</textarea></div>`).join('')
+   :'<p class="empty">Todavía no has marcado ningún partido. En Partidos, pulsa "Lo vi".</p>';
+  document.querySelectorAll('#llist .entry').forEach(e=>{const x=LOG.find(l=>l.id===e.dataset.id);
+    e.querySelectorAll('[data-f]').forEach(i=>i.oninput=()=>{x[i.dataset.f]=i.value;save()});
+    e.querySelector('[data-del]').onclick=()=>{LOG=LOG.filter(l=>l!==x);save();logs();games()}})
+}
+const fmt=(k,v)=>v==null?'–':/_PCT$|^PIE$/.test(k)?(v*100).toFixed(1):typeof v==='number'&&!Number.isInteger(v)?v.toFixed(1):v;
+function stats(){
+  const m=$('#mode').value,C=COLS[m],q=$('#q').value.trim().toLowerCase();
+  if(!C.some(c=>c[0]===sortK))sortK=C[4]?C[4][0]:C[0][0];
+  let R=(m==='players'?P:T).filter(r=>!q||(r.PLAYER_NAME||r.TEAM_NAME||'').toLowerCase().includes(q)||(r.TEAM||'').toLowerCase()===q);
+  R=[...R].sort((a,b)=>{const x=a[sortK],y=b[sortK];return(typeof x==='string'?x.localeCompare(y):(x??-1e9)-(y??-1e9))*sortD});
+  $('#tbl').innerHTML=`<thead><tr>${C.map(c=>`<th data-k="${c[0]}" class="${c[0]===sortK?'s':''}">${c[1]}${c[0]===sortK?(sortD<0?' ▾':' ▴'):''}</th>`).join('')}</tr></thead><tbody>${R.slice(0,150).map(r=>`<tr>${C.map(c=>`<td>${esc(fmt(c[0],r[c[0]]))}</td>`).join('')}</tr>`).join('')}</tbody>`;
+  $('#cnt').textContent=R.length?`${Math.min(R.length,150)} de ${R.length}. Promedios por partido, temporada regular ${M.season||''}.`:'Sin resultados o sin datos todavía.';
+  document.querySelectorAll('#tbl th').forEach(h=>h.onclick=()=>{sortD=sortK===h.dataset.k?-sortD:(h.dataset.k==='PLAYER_NAME'||h.dataset.k==='TEAM_NAME'?1:-1);sortK=h.dataset.k;stats()})
+}
+$('#day').value=iso(new Date());$('#day').onchange=games;
+const mv=n=>{const d=new Date($('#day').value+'T12:00');d.setDate(d.getDate()+n);$('#day').value=iso(d);games()};
+$('#prev').onclick=()=>mv(-1);$('#next').onclick=()=>mv(1);$('#today').onclick=()=>{$('#day').value=iso(new Date());games()};
+$('#mode').onchange=()=>{sortK=$('#mode').value==='players'?'PTS':'NET_RATING';sortD=-1;stats()};$('#q').oninput=stats;
+$('#exp').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(LOG,null,1)],{type:'application/json'}));a.download='mis-partidos-nba.json';a.click()};
+$('#imp').onchange=async e=>{try{const n=JSON.parse(await e.target.files[0].text());n.forEach(x=>{if(x.id&&!LOG.some(l=>l.id===x.id))LOG.push(x)});save();logs();games()}catch{alert('Archivo no válido')}};
+(async()=>{
+  [S,P,T,M]=await Promise.all(['schedule','players','teams','meta'].map(async f=>(await get(f))||(f==='meta'?{}:[])));
+  const er=Object.keys(M.errors||{}),u=M.schedule?new Date(M.schedule).toLocaleString('es-ES',{dateStyle:'short',timeStyle:'short'}):null;
+  $('#meta').textContent=er.length?`No se han podido actualizar: ${er.join(', ')}. Se muestran los últimos datos guardados.`:u?`Datos actualizados el ${u}`:'Sin datos todavía';
+  $('#meta').classList.toggle('err',er.length>0);
+  games();logs();stats();
+})();
+</script></body></html>
