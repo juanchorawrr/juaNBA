@@ -3,6 +3,6 @@
   "schedule": "400 Client Error: Bad Request for url: https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261001-20261031&limit=500"
  },
  "season": "2026-27",
- "players": "2026-12-23T08:43+00:00",
- "teams": "2026-12-23T08:43+00:00"
+ "players": "2026-12-23T09:08+00:00",
+ "teams": "2026-12-23T09:09+00:00"
 }
