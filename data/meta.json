@@ -1,8 +1,34 @@
 {
- "errors": {
-  "schedule": "400 Client Error: Bad Request for url: https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261001-20261031&limit=500"
- },
  "season": "2026-27",
  "players": "2026-12-23T09:08+00:00",
- "teams": "2026-12-23T09:09+00:00"
+ "teams": "2026-12-23T09:09+00:00",
+ "sources": {
+  "espn_schedule": {
+   "ok": false,
+   "at": null,
+   "msg": "400 Client Error: Bad Request for url: https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261001-20261031&limit=500"
+  },
+  "espn_players": {
+   "ok": true,
+   "at": "2026-12-23T09:27+00:00",
+   "msg": ""
+  },
+  "espn_teams": {
+   "ok": true,
+   "at": "2026-12-23T09:27+00:00",
+   "msg": ""
+  },
+  "bbr_players": {
+   "ok": true,
+   "at": "2026-12-23T09:27+00:00",
+   "msg": ""
+  },
+  "bbr_teams": {
+   "ok": true,
+   "at": "2026-12-23T09:27+00:00",
+   "msg": ""
+  }
+ },
+ "join_players": "479 de 501 jugadores con métricas avanzadas",
+ "run": "2026-12-23T09:27+00:00"
 }
