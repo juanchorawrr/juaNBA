@@ -1,1 +1,8 @@
-{}
+{
+ "errors": {
+  "schedule": "403 Client Error: Forbidden for url: https://cdn.nba.com/static/json/staticData/scheduleLeagueV2.json",
+  "players": "HTTPSConnectionPool(host='stats.nba.com', port=443): Read timed out. (read timeout=30)",
+  "teams": "HTTPSConnectionPool(host='stats.nba.com', port=443): Read timed out. (read timeout=30)"
+ },
+ "season": "2026-27"
+}
