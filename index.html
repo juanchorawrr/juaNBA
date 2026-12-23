@@ -4,102 +4,193 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f2f3ef;--ink:#14213d;--mut:#667089;--rule:#d5d8d0;--ac:#e4572e;--hl:#e8ebe2}
-@media(prefers-color-scheme:dark){:root{--bg:#0d1526;--ink:#e6e9f2;--mut:#8c96b0;--rule:#243049;--ac:#ff7a50;--hl:#15203a}}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
-.d{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:700}
-header{max-width:980px;margin:0 auto;padding:22px 20px 0;display:flex;align-items:flex-end;gap:16px;flex-wrap:wrap}
-h1{margin:0;font-size:44px;line-height:1;letter-spacing:-.01em}
-#meta{margin-left:auto;font-size:13px;color:var(--mut);max-width:420px;text-align:right}
-#meta.err{color:var(--ac)}
-nav{max-width:980px;margin:14px auto 0;padding:0 20px;display:flex;gap:22px;border-bottom:2px solid var(--ink)}
-nav button{background:none;border:0;color:var(--mut);font:700 22px "Barlow Condensed","Arial Narrow",sans-serif;padding:6px 0 4px;cursor:pointer;border-bottom:4px solid transparent;margin-bottom:-2px}
+:root{--bg:#f2f3ef;--ink:#14213d;--mut:#667089;--rule:#d5d8d0;--ac:#e4572e;--hl:#e8ebe2;--card:#fbfbf8}
+@media(prefers-color-scheme:dark){:root{--bg:#0d1526;--ink:#e6e9f2;--mut:#8c96b0;--rule:#243049;--ac:#ff7a50;--hl:#15203a;--card:#121c33}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+.d,h1,h3,h4,th,nav button,.gt{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:700}
+header{max-width:1040px;margin:0 auto;padding:22px 20px 0;display:flex;align-items:flex-end;gap:16px;flex-wrap:wrap}
+h1{margin:0;font-size:44px;line-height:1}#meta{margin-left:auto;font-size:13px;color:var(--mut);max-width:440px;text-align:right}#meta.err{color:var(--ac)}
+nav{max-width:1040px;margin:14px auto 0;padding:0 20px;display:flex;gap:22px;border-bottom:2px solid var(--ink)}
+nav button{background:none;border:0;color:var(--mut);font-size:22px;padding:6px 0 4px;cursor:pointer;border-bottom:4px solid transparent;margin-bottom:-2px}
 nav button.on{color:var(--ink);border-color:var(--ac)}
-main{max-width:980px;margin:0 auto;padding:12px 20px 60px}
-:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
-.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:12px 0}
+main{max-width:1040px;margin:0 auto;padding:12px 20px 60px}:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:12px 0}.hide{display:none!important}
 input,select,textarea{font:inherit;color:var(--ink);background:transparent;border:1px solid var(--mut);border-radius:4px;padding:7px 10px}
-textarea{width:100%;min-height:72px;margin-top:8px}
-button.b{font:inherit;color:var(--ink);background:transparent;border:1px solid var(--ink);border-radius:4px;padding:7px 12px;cursor:pointer}
-button.b:hover,button.b.on{background:var(--ink);color:var(--bg)}
-.game{display:grid;grid-template-columns:1fr auto;gap:4px 16px;align-items:center;padding:12px 0;border-bottom:1px solid var(--rule)}
-.tm{display:flex;justify-content:space-between;gap:12px;font-size:26px;line-height:1.15}
-.tm small{font:500 15px system-ui;color:var(--mut);margin-left:8px}
-.tm.w{color:var(--ac)}
-.st{font-size:13px;color:var(--mut)}
-.entry{padding:14px 0;border-bottom:1px solid var(--rule)}
-.entry h3{margin:0;font-size:24px;display:flex;gap:12px;flex-wrap:wrap;align-items:baseline}
-.entry .st{font:400 13px system-ui}
-.tw{overflow-x:auto}
-table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
-th,td{padding:7px 10px;text-align:right;white-space:nowrap;border-bottom:1px solid var(--rule)}
-th:first-child,td:first-child{text-align:left}
-th{font:700 15px "Barlow Condensed","Arial Narrow",sans-serif;color:var(--mut);cursor:pointer;position:sticky;top:0;background:var(--bg);border-bottom:2px solid var(--ink)}
-th.s{color:var(--ac)}
-tr:hover td{background:var(--hl)}
-.empty{color:var(--mut);padding:28px 0}
-.hide{display:none}
+textarea{width:100%;min-height:90px;margin-top:6px}
+.b{font:inherit;color:var(--ink);background:transparent;border:1px solid var(--ink);border-radius:4px;padding:6px 12px;cursor:pointer}.b:hover,.b.on{background:var(--ink);color:var(--bg)}
+.tp{display:inline-block;border-left:6px solid var(--c);padding:0 7px;font:700 15px "Barlow Condensed",sans-serif;background:var(--hl);border-radius:2px}
+.game{display:grid;grid-template-columns:78px 1fr auto;gap:12px;align-items:center;padding:12px 8px;border-bottom:1px solid var(--rule);cursor:pointer}
+.game:hover{background:var(--hl)}.gt{font-size:24px;line-height:1}.gt small{display:block;font:400 12px system-ui;color:var(--mut)}
+.tm{display:flex;justify-content:space-between;gap:12px;font-size:24px;line-height:1.2;font-family:"Barlow Condensed",sans-serif;font-weight:700}.tm.w{color:var(--ac)}
+.st,.mut{font-size:13px;color:var(--mut)}.mk{text-align:right;font-size:13px;color:var(--mut)}.mk b{color:var(--ac)}
+.empty{color:var(--mut);padding:24px 0}
+.seg{display:inline-flex;border:1px solid var(--ink);border-radius:4px;overflow:hidden}.seg button{border:0;background:none;color:var(--ink);padding:6px 14px;cursor:pointer;font:inherit}.seg button.on{background:var(--ink);color:var(--bg)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 10px}.chip{font-size:13px;padding:2px 10px;border:1px solid var(--rule);border-radius:99px;background:none;color:var(--mut);cursor:pointer}.chip:hover{color:var(--ink);border-color:var(--ink)}
+.info{border-left:4px solid var(--ac);padding:6px 12px;margin:8px 0;background:var(--hl)}
+.lbs{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;margin:14px 0 20px}
+.lb h4{margin:0 0 4px;font-size:20px;color:var(--mut)}.lr{display:flex;justify-content:space-between;gap:8px;padding:3px 6px;margin:2px 0;font-size:14px;background:linear-gradient(90deg,color-mix(in srgb,var(--c) 45%,transparent) var(--w),transparent var(--w));border-left:4px solid var(--c)}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:14px}
+th,td{padding:6px 10px;text-align:right;white-space:nowrap;border-bottom:1px solid var(--rule)}th:first-child,td:first-child{text-align:left;position:sticky;left:0;background:var(--bg)}
+th{font-size:15px;color:var(--mut);cursor:pointer;border-bottom:2px solid var(--ink)}th.s{color:var(--ac)}tr:hover td{background:var(--hl)}
+td.bb{background:linear-gradient(90deg,color-mix(in srgb,var(--c) 40%,transparent) var(--w),transparent var(--w))}
+dialog{width:min(720px,94vw);max-height:92vh;border:2px solid var(--ink);border-radius:6px;background:var(--bg);color:var(--ink);padding:18px}dialog::backdrop{background:#0008}
+.x{float:right}.sec{margin-top:16px;padding-top:10px;border-top:1px solid var(--rule)}.sec h3{margin:0 0 4px;font-size:21px}
+.pin{display:grid;grid-template-columns:1fr auto;gap:2px 8px;padding:8px 0;border-bottom:1px solid var(--rule)}.pin input{grid-column:1/3;font-size:13px;padding:4px 8px}
+.sg{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}details table{font-size:13px}summary{cursor:pointer;color:var(--mut)}
+.entry{padding:12px 8px;border-bottom:1px solid var(--rule);cursor:pointer}.entry:hover{background:var(--hl)}
 </style></head><body>
-<header><h1 class="d">Mi NBA</h1><div id="meta"></div></header>
-<nav id="nav"><button data-t="games" class="on">Partidos</button><button data-t="log">Mis partidos</button><button data-t="stats">Estadísticas</button></nav>
+<header><h1>Mi NBA</h1><div id="meta"></div></header>
+<nav><button data-t="games" class="on">Partidos</button><button data-t="log">Mis partidos</button><button data-t="stats">Estadísticas</button></nav>
 <main>
-<section id="games"><div class="bar"><button class="b" id="prev" aria-label="Día anterior">‹</button><input type="date" id="day"><button class="b" id="next" aria-label="Día siguiente">›</button><button class="b" id="today">Hoy</button></div><div id="glist"></div></section>
-<section id="log" class="hide"><div class="bar"><button class="b" id="exp">Exportar copia</button><label class="b" style="cursor:pointer">Importar copia<input type="file" id="imp" accept=".json" class="hide"></label></div><div id="llist"></div></section>
-<section id="stats" class="hide"><div class="bar"><select id="mode"><option value="players">Jugadores</option><option value="teams">Equipos</option></select><input type="search" id="q" placeholder="Buscar jugador o equipo" style="flex:1;min-width:180px"></div><div class="tw"><table id="tbl"></table></div><p class="st" id="cnt"></p></section>
+<section id="games"><div class="bar"><button class="b" id="prev" aria-label="Día anterior">‹</button><input type="date" id="day"><button class="b" id="next" aria-label="Día siguiente">›</button><button class="b" id="today">Hoy</button><span class="mut">Horas en horario de España</span></div><h3 class="d" id="dlabel" style="font-size:26px;margin:4px 0;text-transform:capitalize"></h3><div id="glist"></div></section>
+<section id="log" class="hide"><div class="bar"><button class="b" id="exp">Exportar copia</button><label class="b">Importar copia<input type="file" id="imp" accept=".json" class="hide"></label></div><div id="llist"></div></section>
+<section id="stats" class="hide">
+<div class="bar"><div class="seg" id="seg"><button data-m="players" class="on">Jugadores</button><button data-m="teams">Equipos</button></div><input type="search" id="q" placeholder="Jugador, equipo, métrica (PER, net rating) o filtro (PER>20)" style="flex:1;min-width:230px"><label class="mut">Mín. partidos <select id="mg"><option value="0">Todos</option><option value="5" selected>5</option><option value="10">10</option><option value="20">20</option></select></label></div>
+<div class="chips" id="chips"></div><div id="sinfo"></div><div class="lbs" id="lbs"></div>
+<label class="mut"><input type="checkbox" id="allc"> Ver todas las columnas</label><div class="tw"><table id="tbl"></table></div><p class="st" id="cnt"></p>
+<details id="srcs"><summary>Estado de las fuentes de datos</summary><div id="srcl"></div></details></section>
 </main>
+<dialog id="dlg"></dialog>
 <script>
-const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const get=async f=>{try{const r=await fetch('data/'+f+'.json?'+Date.now());return r.ok?await r.json():null}catch{return null}};
-let S=[],P=[],T=[],M={},LOG=[];
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const nm=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[.']/g,'').replace(/\b(jr|sr|ii|iii|iv)\b/g,'').replace(/\s+/g,' ').trim();
+const pl=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9%\/+ -]/g,'').replace(/\s+/g,' ').trim();
+const TZ='Europe/Madrid',dkey=t=>new Intl.DateTimeFormat('sv-SE',{timeZone:TZ}).format(new Date(t)),hhmm=t=>new Intl.DateTimeFormat('es-ES',{timeZone:TZ,hour:'2-digit',minute:'2-digit'}).format(new Date(t));
+const dlabel=k=>new Intl.DateTimeFormat('es-ES',{timeZone:'UTC',weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(new Date(k+'T12:00:00Z'));
+const shift=(k,n)=>{const d=new Date(k+'T12:00:00Z');d.setUTCDate(d.getUTCDate()+n);return d.toISOString().slice(0,10)};
+const COL={ATL:'#E03A3E',BOS:'#007A33',BKN:'#8A8D8F',CHA:'#00A3B4',CHI:'#CE1141',CLE:'#A6324F',DAL:'#2B7BC0',DEN:'#FEC524',DET:'#C8102E',GSW:'#FFC72C',HOU:'#CE1141',IND:'#FDBB30',LAC:'#2F6DB5',LAL:'#FDB927',MEM:'#5D76A9',MIA:'#D12F55',MIL:'#2E8B57',MIN:'#4C8FCB',NOP:'#C8A34E',NYK:'#F58426',OKC:'#007AC1',ORL:'#2D9CDB',PHI:'#006BB6',PHX:'#E56020',POR:'#D6322C',SAC:'#8E5BC2',SAS:'#A5ACAF',TOR:'#D4213D',UTA:'#F9A01B',WAS:'#E31837'};
+const tc=t=>COL[t]||'#8b93a7',tp=t=>`<span class="tp" style="--c:${tc(t)}">${esc(t||'–')}</span>`;
+const G=[['PER','Player Efficiency Rating','Valoración global por minuto; 15 es la media de la liga.',['per','efficiency','eficiencia']],
+['TS%','True Shooting %','Eficiencia de tiro contando triples y tiros libres.',['ts','true shooting','tiro real']],
+['eFG%','Effective FG %','% de tiro de campo dando más valor al triple.',['efg','effective fg']],
+['USG%','Usage %','% de jugadas de su equipo que termina el jugador mientras está en pista.',['usg','usage','uso']],
+['BPM','Box Plus/Minus','Puntos por 100 posesiones sobre un jugador medio, estimados con el boxscore.',['bpm','box plus minus']],
+['OBPM','Offensive BPM','Parte ofensiva del BPM.',['obpm']],['DBPM','Defensive BPM','Parte defensiva del BPM.',['dbpm']],
+['VORP','Value Over Replacement Player','Aportación total sobre un jugador de reemplazo.',['vorp']],['WS','Win Shares','Victorias que aporta el jugador.',['ws','win shares']],
+['WS/48','Win Shares por 48 min','Victorias aportadas por cada 48 minutos.',['ws/48','ws48']],['AST%','Assist %','% de canastas de compañeros que asiste mientras juega.',['ast%','assist %']],
+['TRB%','Total Rebound %','% de rebotes disponibles que captura.',['trb%','rebound %']],['ORB%','Offensive Rebound %','% de rebotes ofensivos que captura.',['orb%']],['DRB%','Defensive Rebound %','% de rebotes defensivos que captura.',['drb%']],
+['STL%','Steal %','% de posesiones rivales que acaban en robo suyo.',['stl%']],['BLK%','Block %','% de tiros de 2 rivales que tapona.',['blk%']],['TOV%','Turnover %','Pérdidas por cada 100 jugadas.',['tov%']],
+['3PAr','3-Point Attempt Rate','% de sus tiros de campo que son triples.',['3par']],['FTr','Free Throw Rate','Tiros libres intentados por tiro de campo.',['ftr']],['AST/TO','Asistencias por pérdida','Relación entre asistencias y pérdidas.',['ast/to','ast to']],
+['ORtg','Offensive Rating','Puntos anotados por cada 100 posesiones.',['ortg','offensive rating','ataque']],['DRtg','Defensive Rating','Puntos recibidos por cada 100 posesiones (menos es mejor).',['drtg','defensive rating','defensa']],
+['NRtg','Net Rating','Diferencia de puntos por 100 posesiones (ORtg − DRtg).',['nrtg','net rating','net','neto']],['Pace','Pace','Posesiones por 48 minutos.',['pace','ritmo']],
+['SRS','Simple Rating System','Margen medio de victoria ajustado por rivales.',['srs']],['MOV','Margin of Victory','Diferencia media de puntos por partido.',['mov','margen']],['SOS','Strength of Schedule','Dificultad del calendario.',['sos']]];
+const LOW=new Set(['DRtg','TOV%','TO','Of TOV%']);
+const SRC={espn_schedule:'Calendario y marcadores (ESPN)',espn_players:'Estadísticas de jugadores (ESPN)',espn_teams:'Estadísticas de equipos (ESPN)',bbr_players:'Métricas avanzadas de jugadores (Basketball-Reference)',bbr_teams:'Métricas avanzadas de equipos (Basketball-Reference)'};
+const QUICK={players:['GP','MIN','PTS','REB','AST','STL','BLK','TS%','USG%','PER','BPM','WS'],teams:['W','L','MOV','ORtg','DRtg','NRtg','Pace','SRS','TS%']};
+const fmt=v=>v==null||v===''?'–':typeof v==='number'?(Number.isInteger(v)?v:+v.toFixed(Math.abs(v)<1?3:1)):v;
+const get=async f=>{try{const r=await fetch(f+'?'+Date.now());return r.ok?await r.json():null}catch{return null}};
+let S=[],P={},T={},M={},LOG=[],BOX={},cur=null,mode='players',sortK='',sortD=-1,day=dkey(new Date());
 try{LOG=JSON.parse(localStorage.getItem('nba_log')||'[]')}catch{}
+LOG=LOG.filter(x=>x&&x.id).map(x=>x.g?x:{id:x.id,g:{id:x.id,t:(x.date||'2000-01-01')+'T12:00:00Z',an:x.a,hn:x.h,a:'',h:'',ap:x.ap,hp:x.hp,st:x.fin?3:1},seen:true,rate:x.rate||'',note:x.note||'',pins:[]});
 const save=()=>{try{localStorage.setItem('nba_log',JSON.stringify(LOG))}catch{}};
-const iso=d=>d.toLocaleDateString('sv');
-let sortK='PTS',sortD=-1;
-document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('on',x===b));['games','log','stats'].forEach(t=>$('#'+t).classList.toggle('hide',t!==b.dataset.t))});
+const findLog=id=>LOG.find(x=>x.id===id),snap=g=>({id:g.id,t:g.t,st:g.st,a:g.a,an:g.an,h:g.h,hn:g.hn,ap:g.ap,hp:g.hp});
+const kept=x=>x.seen||x.note||x.rate||(x.pins||[]).length;
+$$('nav button').forEach(b=>b.onclick=()=>{$$('nav button').forEach(x=>x.classList.toggle('on',x===b));['games','log','stats'].forEach(t=>$('#'+t).classList.toggle('hide',t!==b.dataset.t))});
+/* ---- Partidos ---- */
 function games(){
-  const d=$('#day').value,L=S.filter(g=>g.date===d);
-  $('#glist').innerHTML=L.length?L.map(g=>{
-    const fin=g.st===3,live=g.st===2,seen=LOG.some(x=>x.id===g.id),hw=fin&&g.hp>g.ap,aw=fin&&g.ap>g.hp;
-    const when=fin?'Final':live?'En juego':new Date(g.t).toLocaleTimeString('es-ES',{hour:'2-digit',minute:'2-digit'});
-    return `<div class="game"><div><div class="tm d ${aw?'w':''}"><span>${esc(g.an)}<small>${esc(g.a)}</small></span><span>${fin||live?g.ap:''}</span></div><div class="tm d ${hw?'w':''}"><span>${esc(g.hn)}<small>${esc(g.h)}</small></span><span>${fin||live?g.hp:''}</span></div></div><div style="text-align:right"><div class="st">${when}</div><button class="b ${seen?'on':''}" data-id="${g.id}">${seen?'Visto':'Lo vi'}</button></div></div>`}).join('')
-   :`<p class="empty">${S.length?'No hay partidos este día.':'Aún no hay datos. Ejecuta la acción "Actualizar datos" en GitHub.'}</p>`;
-  document.querySelectorAll('#glist button').forEach(b=>b.onclick=()=>{
-    const g=S.find(x=>x.id===b.dataset.id),i=LOG.findIndex(x=>x.id===g.id);
-    if(i>=0)LOG.splice(i,1);else LOG.push({id:g.id,date:g.date,a:g.an,h:g.hn,ap:g.ap,hp:g.hp,fin:g.st===3,rate:0,note:''});
-    save();games();logs()})
+  $('#day').value=day;$('#dlabel').textContent=dlabel(day);
+  const L=S.filter(g=>dkey(g.t)===day).sort((a,b)=>a.t.localeCompare(b.t));
+  if(!L.length){
+    const ks=[...new Set(S.map(g=>dkey(g.t)))].sort(),nx=ks.find(k=>k>day),pv=[...ks].reverse().find(k=>k<day),e=(M.sources||{}).espn_schedule;
+    $('#glist').innerHTML=`<p class="empty">${S.length?'No hay partidos este día.':'No hay calendario descargado. '+(e&&!e.ok?'Motivo: '+esc(e.msg):'Ejecuta la acción "Actualizar datos" en GitHub.')}</p>`+(S.length?`<div class="bar">${pv?`<button class="b" data-go="${pv}">‹ Día anterior con partidos</button>`:''}${nx?`<button class="b" data-go="${nx}">Siguiente día con partidos ›</button>`:''}</div>`:'');
+    $$('#glist [data-go]').forEach(b=>b.onclick=()=>{day=b.dataset.go;games()});return}
+  $('#glist').innerHTML=L.map(g=>{const fin=g.st===3,live=g.st===2,x=findLog(g.id),sc=v=>fin||live?(v??''):'';
+    return `<div class="game" data-id="${g.id}" tabindex="0" role="button"><div class="gt">${fin?'Final':live?'En juego':hhmm(g.t)}<small>${live?esc(g.sd||''):fin?hhmm(g.t):''}</small></div><div><div class="tm ${fin&&g.ap>g.hp?'w':''}"><span>${tp(g.a)} ${esc(g.an)}</span><span>${sc(g.ap)}</span></div><div class="tm ${fin&&g.hp>g.ap?'w':''}"><span>${tp(g.h)} ${esc(g.hn)}</span><span>${sc(g.hp)}</span></div></div><div class="mk">${x&&x.seen?'<b>✓ Visto</b><br>':''}${x&&x.note?'Con notas':''}</div></div>`}).join('');
+  $$('#glist .game').forEach(e=>{e.onclick=()=>openGame(e.dataset.id);e.onkeydown=k=>{if(k.key==='Enter')openGame(e.dataset.id)}})
 }
+$('#day').onchange=()=>{if($('#day').value){day=$('#day').value;games()}};$('#prev').onclick=()=>{day=shift(day,-1);games()};$('#next').onclick=()=>{day=shift(day,1);games()};$('#today').onclick=()=>{day=dkey(new Date());games()};
+/* ---- Ficha del partido ---- */
+async function openGame(id){
+  const g=S.find(x=>x.id===id),x=findLog(id);cur=g?snap(g):x&&x.g;if(!cur)return;
+  if(x&&g)x.g=snap(g);
+  $('#dlg').innerHTML='<p class="empty">Cargando…</p>';$('#dlg').showModal();
+  if(!(id in BOX))BOX[id]=await get('data/box/'+id+'.json');
+  renderDlg();
+}
+function pinLine(p){
+  const b=BOX[cur.id],r1=b&&b.p.find(r=>nm(r.n)===nm(p.n));
+  if(r1){const k=['MIN','PTS','REB','AST','STL','BLK','TO','FG','3PT','FT','+/-'].filter(c=>r1.v[c]!=null&&r1.v[c]!=='');return['En este partido',k.map(c=>`${c} ${esc(r1.v[c])}`).join(' · ')]}
+  const r=(P.rows||[]).find(r=>nm(r.n)===nm(p.n));
+  if(r){const k=['PTS','REB','AST','PER','TS%','USG%','BPM'].filter(c=>r.v[c]!=null);return['Temporada',k.map(c=>`${c} ${fmt(r.v[c])}`).join(' · ')]}
+  return['','Sin datos todavía']
+}
+function renderDlg(){
+  const g=cur,fin=g.st===3,live=g.st===2;let x=findLog(g.id);if(!x){x={id:g.id,g:g,seen:false,rate:'',note:'',pins:[]};LOG.push(x)}
+  const b=BOX[g.id],bcols=b?['MIN','PTS','REB','AST','STL','BLK','TO','FG','3PT','FT','+/-'].filter(c=>b.p.some(r=>r.v[c]!=null)):[];
+  $('#dlg').innerHTML=`<button class="b x" id="cl">Cerrar</button>
+  <h3 class="d" style="font-size:28px;margin:0">${tp(g.a)} ${esc(g.an)} ${fin||live?g.ap:''} – ${fin||live?g.hp:''} ${esc(g.hn)} ${tp(g.h)}</h3>
+  <div class="mut">${dlabel(dkey(g.t))}, ${hhmm(g.t)} (hora de España) · ${fin?'Final':live?'En juego':'Programado'}</div>
+  <div class="bar"><button class="b ${x.seen?'on':''}" id="sn">${x.seen?'✓ Visto':'Marcar como visto'}</button><label class="mut">Nota (1–10) <input type="number" min="1" max="10" id="rt" value="${esc(x.rate)}" style="width:64px"></label></div>
+  <div class="sec"><h3 class="d">Mis notas</h3><textarea id="nt" placeholder="Qué te ha parecido, jugadas, detalles…">${esc(x.note)}</textarea></div>
+  <div class="sec"><h3 class="d">Estadísticas vinculadas</h3>${(x.pins||[]).map((p,i)=>{const[s,t]=pinLine(p);return `<div class="pin"><div>${tp(p.t)} <b>${esc(p.n)}</b> <span class="mut">${s}</span><br><span class="st">${t}</span></div><button class="b" data-rm="${i}">Quitar</button><input data-c="${i}" value="${esc(p.c||'')}" placeholder="Comentario sobre este jugador"></div>`}).join('')||'<p class="mut">Aún no has vinculado ningún jugador.</p>'}
+  <input id="ps" placeholder="Añadir jugador al partido…" style="width:100%;margin-top:8px"><div class="sg" id="sg"></div></div>
+  <div class="sec"><details ${b?'open':''}><summary>Boxscore del partido</summary>${b&&b.p.length?[g.a,g.h].map(t=>`<h4 class="d" style="margin:10px 0 2px">${tp(t)}</h4><div class="tw"><table><tr><th>Jugador</th>${bcols.map(c=>`<th>${c}</th>`).join('')}<th></th></tr>${b.p.filter(r=>r.t===t).map(r=>`<tr><td>${esc(r.n)}</td>${bcols.map(c=>`<td>${esc(r.v[c]??'')}</td>`).join('')}<td><button class="b" data-add="${esc(r.n)}|${r.t}">＋</button></td></tr>`).join('')}</table></div>`).join(''):`<p class="mut">${fin?'El boxscore aún no se ha descargado (llega en las siguientes actualizaciones).':'Disponible cuando termine el partido.'}</p>`}</details></div>`;
+  const rr=()=>renderDlg();
+  $('#cl').onclick=()=>$('#dlg').close();
+  $('#sn').onclick=()=>{x.seen=!x.seen;save();rr()};
+  $('#rt').oninput=e=>{x.rate=e.target.value;save()};$('#nt').oninput=e=>{x.note=e.target.value;save()};
+  $$('#dlg [data-rm]').forEach(e=>e.onclick=()=>{x.pins.splice(+e.dataset.rm,1);save();rr()});
+  $$('#dlg [data-c]').forEach(e=>e.oninput=()=>{x.pins[+e.dataset.c].c=e.value;save()});
+  const add=(n,t)=>{if(!x.pins.some(p=>nm(p.n)===nm(n))){x.pins.push({n,t,c:''});save();rr()}};
+  $$('#dlg [data-add]').forEach(e=>e.onclick=()=>add(...e.dataset.add.split('|')));
+  const sug=()=>{const q=nm($('#ps').value),pool=(b?b.p:(P.rows||[]).filter(r=>r.t===g.a||r.t===g.h)),all=[...pool,...(q.length>1?P.rows||[]:[])];
+    const seen=new Set(),L=all.filter(r=>(!q||nm(r.n).includes(q))&&!seen.has(nm(r.n))&&seen.add(nm(r.n))).slice(0,8);
+    $('#sg').innerHTML=L.map(r=>`<button class="b" data-n="${esc(r.n)}|${esc(r.t)}">${esc(r.n)} <span class="mut">${esc(r.t)}</span></button>`).join('')||'<span class="mut">Sin coincidencias</span>';
+    $$('#sg [data-n]').forEach(e=>e.onclick=()=>add(...e.dataset.n.split('|')))};
+  $('#ps').oninput=sug;$('#ps').onfocus=sug;
+}
+$('#dlg').addEventListener('close',()=>{LOG=LOG.filter(kept);save();games();logs()});
+/* ---- Mis partidos ---- */
 function logs(){
-  const L=[...LOG].sort((a,b)=>b.date.localeCompare(a.date));
-  $('#llist').innerHTML=L.length?L.map(x=>`<div class="entry" data-id="${x.id}"><h3 class="d">${esc(x.a)} ${x.fin?x.ap:''} – ${x.fin?x.hp:''} ${esc(x.h)}<span class="st">${esc(x.date)}</span></h3><div class="bar" style="margin:6px 0 0"><label class="st">Nota (1–10) <input type="number" min="1" max="10" value="${x.rate||''}" data-f="rate" style="width:64px"></label><button class="b" data-del>Quitar</button></div><textarea data-f="note" placeholder="Tus notas del partido">${esc(x.note)}</textarea></div>`).join('')
-   :'<p class="empty">Todavía no has marcado ningún partido. En Partidos, pulsa "Lo vi".</p>';
-  document.querySelectorAll('#llist .entry').forEach(e=>{const x=LOG.find(l=>l.id===e.dataset.id);
-    e.querySelectorAll('[data-f]').forEach(i=>i.oninput=()=>{x[i.dataset.f]=i.value;save()});
-    e.querySelector('[data-del]').onclick=()=>{LOG=LOG.filter(l=>l!==x);save();logs();games()}})
+  const L=LOG.filter(kept).sort((a,b)=>b.g.t.localeCompare(a.g.t));
+  $('#llist').innerHTML=L.length?L.map(x=>{const g=x.g,fin=g.st===3;return `<div class="entry" data-id="${x.id}"><div class="tm"><span>${tp(g.a)} ${esc(g.an)} ${fin?g.ap:''} – ${fin?g.hp:''} ${esc(g.hn)} ${tp(g.h)}</span><span class="st">${dkey(g.t)}${x.rate?' · '+esc(x.rate)+'/10':''}</span></div>${x.note?`<div class="mut">${esc(x.note.slice(0,160))}</div>`:''}${(x.pins||[]).length?`<div class="mut">Vinculados: ${x.pins.map(p=>esc(p.n)).join(', ')}</div>`:''}</div>`}).join(''):'<p class="empty">Todavía no has marcado ningún partido. Abre uno en la pestaña Partidos.</p>';
+  $$('#llist .entry').forEach(e=>e.onclick=()=>openGame(e.dataset.id))
 }
-const fmt=v=>v==null?'–':typeof v==='number'?(Number.isInteger(v)?v:v.toFixed(1)):v;
-function stats(){
-  const m=$('#mode').value,D=(m==='players'?P:T),q=$('#q').value.trim().toLowerCase(),cols=D.cols||[],rows=D.rows||[];
-  if(sortK!=='n'&&!cols.includes(sortK))sortK=cols.includes('PTS')?'PTS':(cols[0]||'n');
-  const val=(r,k)=>k==='n'?r.n:k==='t'?r.t:r.v[k];
-  let R=rows.filter(r=>!q||r.n.toLowerCase().includes(q)||(r.t||'').toLowerCase()===q);
-  R=[...R].sort((a,b)=>{const x=val(a,sortK),y=val(b,sortK);return(typeof x==='string'&&typeof y==='string'?x.localeCompare(y):(typeof x==='number'?x:-1e9)-(typeof y==='number'?y:-1e9))*sortD});
-  const H=[['n',m==='players'?'Jugador':'Equipo'],...(m==='players'?[['t','Eq.']]:[]),...cols.map(c=>[c,c])];
-  $('#tbl').innerHTML=`<thead><tr>${H.map(c=>`<th data-k="${esc(c[0])}" class="${c[0]===sortK?'s':''}">${esc(c[1])}${c[0]===sortK?(sortD<0?' ▾':' ▴'):''}</th>`).join('')}</tr></thead><tbody>${R.slice(0,150).map(r=>`<tr>${H.map(c=>`<td>${esc(fmt(val(r,c[0])))}</td>`).join('')}</tr>`).join('')}</tbody>`;
-  $('#cnt').textContent=R.length?`${Math.min(R.length,150)} de ${R.length}. Promedios por partido, temporada regular ${M.season||''}. Pulsa una columna para ordenar.`:'Sin resultados o sin datos todavía.';
-  document.querySelectorAll('#tbl th').forEach(h=>h.onclick=()=>{sortD=sortK===h.dataset.k?-sortD:(h.dataset.k==='n'?1:-1);sortK=h.dataset.k;stats()})
-}
-$('#day').value=iso(new Date());$('#day').onchange=games;
-const mv=n=>{const d=new Date($('#day').value+'T12:00');d.setDate(d.getDate()+n);$('#day').value=iso(d);games()};
-$('#prev').onclick=()=>mv(-1);$('#next').onclick=()=>mv(1);$('#today').onclick=()=>{$('#day').value=iso(new Date());games()};
-$('#mode').onchange=()=>{sortK='PTS';sortD=-1;stats()};$('#q').oninput=stats;
 $('#exp').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(LOG,null,1)],{type:'application/json'}));a.download='mis-partidos-nba.json';a.click()};
-$('#imp').onchange=async e=>{try{const n=JSON.parse(await e.target.files[0].text());n.forEach(x=>{if(x.id&&!LOG.some(l=>l.id===x.id))LOG.push(x)});save();logs();games()}catch{alert('Archivo no válido')}};
+$('#imp').onchange=async e=>{try{const n=JSON.parse(await e.target.files[0].text());n.forEach(x=>{if(x.id&&x.g&&!findLog(x.id))LOG.push(x)});save();logs();games()}catch{alert('Archivo no válido')}};
+/* ---- Estadísticas ---- */
+const gEntry=t=>{const n=pl(t);return G.find(g=>pl(g[0])===n||g[3].includes(n))};
+const findCol=(t,cols)=>{const n=pl(t),c=cols.find(c=>pl(c)===n);if(c)return c;const g=gEntry(t);return g&&cols.includes(g[0])?g[0]:null};
+const defn=c=>{const g=G.find(g=>g[0]===c);return g?`<div class="info"><b>${esc(g[0])} · ${esc(g[1])}.</b> ${esc(g[2])}${LOW.has(c)?' Menos es mejor.':''}</div>`:''};
+const leaders=(rows,cols)=>(mode==='players'?['PTS','REB','AST','PER']:['NRtg','ORtg','DRtg','Pace']).filter(c=>cols.includes(c)).map(c=>{
+  const asc=LOW.has(c),L=rows.filter(r=>typeof r.v[c]==='number').sort((a,b)=>(a.v[c]-b.v[c])*(asc?1:-1)).slice(0,5),mx=Math.max(...L.map(r=>Math.abs(r.v[c])),1);
+  return L.length?`<div class="lb"><h4>${c}</h4>${L.map(r=>`<div class="lr" style="--c:${tc(r.t)};--w:${Math.abs(r.v[c])/mx*100}%"><span>${esc(r.n)}</span><b>${fmt(r.v[c])}</b></div>`).join('')}</div>`:''}).join('');
+function stats(){
+  const D=mode==='players'?P:T,O=mode==='players'?T:P,cols=D.cols||[],all=D.rows||[],q=$('#q').value.trim();let rows=all,info='';
+  if(q){
+    const cmp=q.match(/^(.+?)\s*(>=|<=|>|<|=)\s*(-?\d+(?:[.,]\d+)?)$/),c1=cmp&&findCol(cmp[1],cols),c0=!cmp&&findCol(q,cols);
+    if(!c1&&!c0){const other=findCol(cmp?cmp[1]:q,O.cols||[]);if(other){mode=mode==='players'?'teams':'players';$$('#seg button').forEach(b=>b.classList.toggle('on',b.dataset.m===mode));sortK='';return stats()}}
+    if(c1){const v=parseFloat(cmp[3].replace(',','.')),o=cmp[2];rows=all.filter(r=>{const x=r.v[c1];return typeof x==='number'&&(o==='>'?x>v:o==='<'?x<v:o==='>='?x>=v:o==='<='?x<=v:x===v)});sortK=c1;sortD=LOW.has(c1)?1:-1;info=defn(c1)}
+    else if(c0){sortK=c0;sortD=LOW.has(c0)?1:-1;info=defn(c0)}
+    else if(gEntry(cmp?cmp[1]:q))info=`<div class="info">La métrica «${esc(q)}» no está disponible ahora mismo: su fuente no ha respondido. Mira «Estado de las fuentes» más abajo.</div>`;
+    else{const n=nm(q);rows=all.filter(r=>nm(r.n).includes(n)||(r.t||'').toLowerCase()===q.toLowerCase());if(!rows.length)info='<div class="info">Sin resultados. Prueba con un jugador, un equipo o una métrica como PER, BPM, TS% o Net Rating.</div>'}
+  }
+  if(sortK!=='n'&&!cols.includes(sortK))sortK=['PTS','NRtg','W'].find(c=>cols.includes(c))||cols[0]||'n';
+  const mg=+$('#mg').value;if(mode==='players'&&mg&&cols.includes('GP'))rows=rows.filter(r=>(r.v.GP||0)>=mg);
+  const val=(r,k)=>k==='n'?r.n:r.v[k];
+  rows=[...rows].sort((a,b)=>{const x=val(a,sortK),y=val(b,sortK);return(typeof x==='string'&&typeof y==='string'?x.localeCompare(y):(typeof x==='number'?x:-1e9*sortD)-(typeof y==='number'?y:-1e9*sortD))*sortD});
+  const show=$('#allc').checked?cols:cols.filter(c=>QUICK[mode].includes(c)||c===sortK),H=[['n',mode==='players'?'Jugador':'Equipo'],...show.map(c=>[c,c])];
+  const nums=rows.map(r=>val(r,sortK)).filter(v=>typeof v==='number'),mx=Math.max(...nums.map(Math.abs),1);
+  $('#sinfo').innerHTML=info;$('#lbs').innerHTML=leaders(rows,cols);
+  $('#tbl').innerHTML=`<thead><tr>${H.map(c=>`<th data-k="${esc(c[0])}" class="${c[0]===sortK?'s':''}">${esc(c[1])}${c[0]===sortK?(sortD<0?' ▾':' ▴'):''}</th>`).join('')}</tr></thead><tbody>${rows.slice(0,200).map(r=>`<tr>${H.map(c=>c[0]==='n'?`<td>${tp(r.t)} ${esc(r.n)}</td>`:`<td ${c[0]===sortK&&typeof r.v[c[0]]==='number'?`class="bb" style="--c:${tc(r.t)};--w:${Math.abs(r.v[c[0]])/mx*100}%"`:''}>${esc(fmt(r.v[c[0]]))}</td>`).join('')}</tr>`).join('')}</tbody>`;
+  $('#cnt').textContent=rows.length?`${Math.min(rows.length,200)} de ${rows.length}. Promedios por partido, temporada regular ${M.season||''}. Pulsa una columna para ordenar.`:(all.length?'':'Sin datos todavía: mira «Estado de las fuentes».');
+  $$('#tbl th').forEach(h=>h.onclick=()=>{sortD=sortK===h.dataset.k?-sortD:(h.dataset.k==='n'?1:LOW.has(h.dataset.k)?1:-1);sortK=h.dataset.k;stats()})
+}
+$$('#seg button').forEach(b=>b.onclick=()=>{mode=b.dataset.m;sortK='';$$('#seg button').forEach(x=>x.classList.toggle('on',x===b));stats()});
+$('#q').oninput=stats;$('#mg').onchange=stats;$('#allc').onchange=stats;
+$('#chips').innerHTML=['PER','BPM','TS%','USG%','WS','Net Rating','ORtg','DRtg','Pace','PER>20','TS%>60'].map(c=>`<button class="chip">${esc(c)}</button>`).join('');
+$$('#chips .chip').forEach(c=>c.onclick=()=>{$('#q').value=c.textContent;stats()});
+function status(){
+  const s=M.sources||{},bad=Object.keys(s).filter(k=>!s[k].ok);
+  $('#meta').textContent=!Object.keys(s).length?'Sin datos todavía':bad.length?`Fallan ${bad.length} fuente(s): consulta Estadísticas › Estado de las fuentes.`:'Datos actualizados '+new Date(M.run).toLocaleString('es-ES',{timeZone:TZ,dateStyle:'short',timeStyle:'short'});
+  $('#meta').classList.toggle('err',bad.length>0);
+  $('#srcl').innerHTML=Object.keys(SRC).map(k=>{const x=s[k];return `<p class="${x&&!x.ok?'':'mut'}">${x?(x.ok?'✓':'✗'):'–'} <b>${SRC[k]}</b>${x&&x.at?' · última descarga '+new Date(x.at).toLocaleString('es-ES',{timeZone:TZ,dateStyle:'short',timeStyle:'short'}):''}${x&&!x.ok?'<br>'+esc(x.msg):''}</p>`}).join('')+`<p class="mut">${esc(M.join_players||'')} ${esc(M.box||'')}</p>`;
+  if(bad.length)$('#srcs').open=true
+}
 (async()=>{
-  [S,P,T,M]=await Promise.all(['schedule','players','teams','meta'].map(async f=>(await get(f))||(f==='meta'?{}:[])));
-  const er=Object.keys(M.errors||{}),u=M.schedule?new Date(M.schedule).toLocaleString('es-ES',{dateStyle:'short',timeStyle:'short'}):null;
-  $('#meta').textContent=er.length?`No se han podido actualizar: ${er.join(', ')}. Se muestran los últimos datos guardados.`:u?`Datos actualizados el ${u}`:'Sin datos todavía';
-  $('#meta').classList.toggle('err',er.length>0);
-  games();logs();stats();
+  [S,P,T,M]=await Promise.all([get('data/schedule.json'),get('data/players.json'),get('data/teams.json'),get('data/meta.json')]);
+  S=Array.isArray(S)?S:[];P=P&&P.rows?P:{};T=T&&T.rows?T:{};M=M||{};
+  status();games();logs();stats();
 })();
 </script></body></html>
