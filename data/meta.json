@@ -1,8 +1,8 @@
 {
  "errors": {
-  "schedule": "403 Client Error: Forbidden for url: https://cdn.nba.com/static/json/staticData/scheduleLeagueV2.json",
-  "players": "HTTPSConnectionPool(host='stats.nba.com', port=443): Read timed out. (read timeout=30)",
-  "teams": "HTTPSConnectionPool(host='stats.nba.com', port=443): Read timed out. (read timeout=30)"
+  "schedule": "400 Client Error: Bad Request for url: https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261001-20261031&limit=500"
  },
- "season": "2026-27"
+ "season": "2026-27",
+ "players": "2026-12-23T08:43+00:00",
+ "teams": "2026-12-23T08:43+00:00"
 }
