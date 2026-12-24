@@ -10,12 +10,12 @@
   },
   "espn_players": {
    "ok": true,
-   "at": "2026-12-24T10:57+00:00",
+   "at": "2026-12-24T11:52+00:00",
    "msg": ""
   },
   "espn_teams": {
    "ok": true,
-   "at": "2026-12-24T10:57+00:00",
+   "at": "2026-12-24T11:52+00:00",
    "msg": ""
   },
   "bbr_players": {
@@ -29,6 +29,6 @@
    "msg": ""
   }
  },
- "join_players": "479 de 501 jugadores con métricas avanzadas",
- "run": "2026-12-24T10:57+00:00"
+ "join_players": "479 de 504 jugadores con métricas avanzadas",
+ "run": "2026-12-24T11:52+00:00"
 }
