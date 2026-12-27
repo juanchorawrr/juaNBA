@@ -10,25 +10,25 @@
   },
   "espn_players": {
    "ok": true,
-   "at": "2026-12-27T11:45+00:00",
+   "at": "2026-12-27T12:55+00:00",
    "msg": ""
   },
   "espn_teams": {
    "ok": true,
-   "at": "2026-12-27T11:45+00:00",
+   "at": "2026-12-27T12:55+00:00",
    "msg": ""
   },
   "bbr_players": {
-   "ok": true,
+   "ok": false,
    "at": "2026-12-27T06:59+00:00",
-   "msg": ""
+   "msg": "`Import html5lib` failed.  Use pip, conda, or your preferred package management tool to install the html5lib package."
   },
   "bbr_teams": {
    "ok": true,
-   "at": "2026-12-27T06:59+00:00",
+   "at": "2026-12-27T12:55+00:00",
    "msg": ""
   }
  },
  "join_players": "483 de 505 jugadores con métricas avanzadas",
- "run": "2026-12-27T11:45+00:00"
+ "run": "2026-12-27T12:55+00:00"
 }
