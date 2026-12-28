@@ -10,12 +10,12 @@
   },
   "espn_players": {
    "ok": true,
-   "at": "2026-12-28T11:54+00:00",
+   "at": "2026-12-28T13:06+00:00",
    "msg": ""
   },
   "espn_teams": {
    "ok": true,
-   "at": "2026-12-28T11:54+00:00",
+   "at": "2026-12-28T13:06+00:00",
    "msg": ""
   },
   "bbr_players": {
@@ -25,10 +25,10 @@
   },
   "bbr_teams": {
    "ok": true,
-   "at": "2026-12-28T07:42+00:00",
+   "at": "2026-12-28T13:06+00:00",
    "msg": ""
   }
  },
- "join_players": "483 de 505 jugadores con métricas avanzadas",
- "run": "2026-12-28T11:54+00:00"
+ "join_players": "484 de 506 jugadores con métricas avanzadas",
+ "run": "2026-12-28T13:06+00:00"
 }
